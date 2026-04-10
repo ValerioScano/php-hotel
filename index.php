@@ -1,3 +1,8 @@
+<?php 
+$filterparking =$_GET["filterparking"];
+$filterstars = $_GET["filterstars"];
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -50,6 +55,19 @@
         ],
 
     ];
+
+    if ($filterparking == true && $filterstars == false) {
+        $hotels = array_filter($hotels, function($hotel) {
+            return $hotel["parking"] == true;
+        });
+        } elseif ($filterparking == false && $filterstars == true) {
+        $hotels = array_filter($hotels, function($hotel) {
+            return $hotel["vote"] >= 3;
+        });} elseif ($filterparking && $filterstars) {
+        $hotels = array_filter($hotels, function($hotel) {
+            return $hotel["parking"] == true && $hotel["vote"] >= 3;
+        });
+    }
 ?>
 <header>
     <div class="d-flex justify-content-center p-3 mb-5">
@@ -59,6 +77,23 @@
 
 <main>
     <div class="container">
+        <row>
+            <form action="index.php" method="get">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="filterparking" value="true" id="checkDefault">
+                    <label class="form-check-label" for="checkDefault">
+                        Parking available
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="filterstars" value="3" id="checkChecked">
+                    <label class="form-check-label" for="checkChecked">
+                        3+ stars 
+                    </label>
+                </div>
+                <button type="submit" value="submit">Cerca</button>
+            </form>
+        </row>
     <row>
             <table class="table">
               <thead>
